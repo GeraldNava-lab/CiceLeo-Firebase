@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel 1 - Lección 1: RECONOCIENDO LAS VOCALES</title>
+    <link rel="icon" href="data:,"> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/estilos.css') }}">
+</head>
+<body data-pagina="lecciones">
+
+<div class="contenedor-leccion">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navegacion-leccion">
+        <a href="{{ url_for('principal') }}" class="btn-regresar" onclick="asistenteDice('Volviendo al inicio')">
+            ⬅️ Volver
+        </a>
+        <div class="indicador-pasos">Nivel 1 - Lección 1</div>
+    </nav>
+
+    <!-- HEADER -->
+    <header>
+        <span class="categoria">Vocales con palabras reales</span>
+        <h1 id="leccion1">Lección 1: RECONOCIENDO LA LETRA A a</h1>
+    </header>
+
+    <main>
+
+        <!-- IMAGEN -->
+        <div class="tarjeta-visual" onclick="explicarAlto()">
+            <img src="{{ url_for('static', filename='img/alto.jpg') }}" alt="Señal de ALTO">
+            <p class="instruccion">Toca la imagen para escuchar qué es.</p>
+        </div>
+
+        <!-- ACTIVIDAD 1 -->
+        <div class="actividad">
+            <p>Toca la letra <strong>A</strong>:</p>
+            <div class="letras">
+                <span onclick="seleccionarLetra(this)">A</span>
+                <span onclick="seleccionarLetra(this)">L</span>
+                <span onclick="seleccionarLetra(this)">T</span>
+                <span onclick="seleccionarLetra(this)">O</span>
+            </div>
+        </div>
+
+        <!-- ACTIVIDAD 2 -->
+        <div class="actividad">
+            <p>¿Qué debemos hacer cuando vemos esta señal?</p>
+            <div class="opciones-botones">
+                <button class="btn-juego" onclick="evaluarRespuesta(true)">🛑 Detenerse</button>
+                <button class="btn-juego" onclick="evaluarRespuesta(false)">🏃 Correr</button>
+            </div>
+        </div>
+
+        <!-- ACTIVIDAD NUEVA (REFUERZO) -->
+        <div class="actividad">
+            <p>Último reto: ¿Con qué letra empieza <strong>ALTO</strong>?</p>
+            <div class="letras">
+                <span onclick="evaluarInicio(this)">A</span>
+                <span onclick="evaluarInicio(this)">E</span>
+                <span onclick="evaluarInicio(this)">O</span>
+            </div>
+        </div>
+
+        <!-- VOZ -->
+        <div class="controles-ia">
+            <button class="btn-escuchar" onclick="reproducirAudio()">🔊 Escuchar palabra</button>
+            <button id="btn-micro" class="btn-hablar" onclick="activarMicrofono()">🎤 Decir palabra</button>
+        </div>
+
+        <!-- ACTIVIDAD 3 -->
+        <div class="actividad">
+            <p>Toca la señal que es igual a la de arriba:</p>
+            <div class="parejas-visuales">
+                <img src="{{ url_for('static', filename='img/alto.jpg') }}" class="img-pareja" onclick="verificarPareja(true)">
+                <div class="circulo-distractor" onclick="verificarPareja(false)">?</div>
+            </div>
+        </div>
+
+        <div id="feedback" class="mensaje-feedback"></div>
+        <div id="mensaje-logro" class="logro"></div>
+
+        <!-- ================= SIGUEN TUS LECCIONES SIN CAMBIOS ================= -->
+
+        <h1 id="leccion2">Lección 2: Reconociendo la vocal E e</h1>
+        <p>lo hemos visto con la palabra ENTRADA</p>
+
+        <div onclick="setPalabra('entrada'); asistenteDice('ENTRADA significa pasar')"></div>
+        <div onclick="asistenteDice('ENTRADA significa pasar')">
+            <img src="{{ url_for('static', filename='img/entrada.jpg') }}">
+        </div>
+
+        <p>Toca la letra E</p>
+        <span onclick="evalE(this)">E</span>
+        <span onclick="evalE(this)">A</span>
+        <span onclick="evalE(this)">O</span>
+
+        <h1 id="leccion3">Lección 3: Reconociendo la vocal I i</h1>
+        <p>Lo hemos visto con la palabra INICIO</p>
+
+        <div onclick="setPalabra('inicio'); asistenteDice('INICIO es comenzar')">
+            <img src="{{ url_for('static', filename='img/inicio.jpg') }}">
+        </div>
+
+        <p>Toca la letra I</p>
+        <span onclick="evalI(this)">I</span>
+        <span onclick="evalI(this)">O</span>
+
+        <h1 id="leccion4">Lección 4: Reconociendo las vocales O o y U u</h1>
+        <p>Lo hemos visto con la palabra Oxxo y la palabra UNO</p>
+
+        <p>¿Con qué empieza?</p>
+
+        <button onclick="check('ocho')">OXXO</button>
+        <button onclick="check('uno')">UNO</button>
+
+    </main>
+
+    <footer>
+        <button class="btn-siguiente" onclick="siguienteLeccion()">Siguiente Lección →</button>
+    </footer>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='JS/asistente.js') }}"></script>
+<script src="{{ url_for('static', filename='JS/lecciones.js') }}"></script>
+
+<script>
+
+// (NO BORRÉ NADA, SOLO MOVÍ TODO AQUÍ ABAJO)
+
+function evalE(el){
+    if(el.innerText=="E"){
+        asistenteDice("Correcto");
+    }else{
+        asistenteDice("No es esa");
+    }
+}
+
+function evalI(el){
+    if(el.innerText=="I"){
+        asistenteDice("Bien");
+    }else{
+        asistenteDice("Intenta otra vez");
+    }
+}
+
+function check(p){
+    let r = prompt("¿O o U?");
+    if(p.startsWith(r.toLowerCase())){
+        asistenteDice("Correcto");
+    }else{
+        asistenteDice("Incorrecto");
+    }
+}
+
+
+// --- INTRO IA NIVEL ---
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        if (typeof asistenteDice === "function") {
+            asistenteDice("Bienvenido al nivel 1. Lección 1. Hoy aprenderemos la letra A con la palabra ALTO.");
+        }
+    }, 1000);
+});
+
+// --- EXPLICACIÓN ---
+function explicarAlto() {
+    asistenteDice("Esta es una señal de ALTO. Cuando la veas, debes detenerte.");
+}
+
+// --- ACTIVIDAD LETRA ---
+function seleccionarLetra(elemento) {
+    const letra = elemento.innerText.trim().toUpperCase();
+
+    if (letra === "A") {
+        asistenteDice("¡Muy bien! Esa es la letra A.");
+        document.getElementById("feedback").innerHTML = "<span style='color: green;'>✔ Correcto</span>";
+    } else {
+        asistenteDice("Esa no es la letra A.");
+        document.getElementById("feedback").innerHTML = "<span style='color: red;'>❌ Intenta de nuevo</span>";
+    }
+}
+
+// --- SIGNIFICADO ---
+function evaluarRespuesta(correcta) {
+    if (correcta) {
+        asistenteDice("¡Excelente! ALTO significa detenerse.");
+        document.getElementById("feedback").innerHTML = "<span style='color: green;'>✔ ¡Muy bien!</span>";
+    } else {
+        asistenteDice("No, ALTO es para detenerse.");
+        document.getElementById("feedback").innerHTML = "<span style='color: red;'>❌ Incorrecto</span>";
+    }
+}
+
+// --- REFUERZO FINAL ---
+function evaluarInicio(letra) {
+    if (letra.innerText === "A") {
+        asistenteDice("¡Correcto! ALTO empieza con la letra A.");
+        document.getElementById("feedback").innerHTML = "<span style='color: green;'>🎉 Muy bien</span>";
+    } else {
+        asistenteDice("Escucha: A L T O. Empieza con A.");
+        document.getElementById("feedback").innerHTML = "<span style='color: red;'>❌ Intenta otra vez</span>";
+    }
+}
+
+// --- AUDIO ---
+function reproducirAudio() {
+    asistenteDice("ALTO");
+}
+
+// --- PAREJA ---
+function verificarPareja(esCorrecto) {
+    const logro = document.getElementById("mensaje-logro");
+
+    if (esCorrecto) {
+        asistenteDice("¡Increíble! Has aprendido la palabra ALTO.");
+        logro.innerText = "🎉 ¡Felicidades!";
+        logro.style.color = "green";
+    } else {
+        asistenteDice("Esa no es.");
+    }
+}
+
+</script>
+
+</body>
+</html>

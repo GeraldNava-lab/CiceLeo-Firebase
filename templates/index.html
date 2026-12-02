@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CiceLeo</title>
+    <!-- Ruta para Flask del CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/estilos.css') }}">
+</head>
+<body class="index" data-pagina="registro">
+    <main>
+        <div class="contenedor__todo">
+            <div class="caja__trasera">
+                <div class="caja__trasera-login">
+                    <h3>¿ Ya tienes una cuenta ?</h3>
+                    <p>Inicia sesión para entrar a la página</p>
+                    <button id="btn__iniciar-sesion">Iniciar Sesión</button>
+                </div>
+                <div class="caja__trasera-register">
+                    <h3>¿ Aún no tienes una cuenta ?</h3>
+                    <p>Regístrate para entrar a la página</p>
+                    <button id="btn__registrarse">Registrarse</button>
+                </div>
+            </div>
+
+            <div class="contenedor__login-register">
+                <!-- FORMULARIO DE LOGIN -->
+                <form action="/login" method="POST" class="form__login">
+                    <img src="{{ url_for('static', filename='img/logotipo.png') }}" alt="logotipo" class="logo">
+                    <h2>Iniciar sesión</h2>
+                    <input type="text" placeholder="Correo Electrónico" name="correo" required>
+                    <input type="password" placeholder="Contraseña" name="contraseña" required>
+                    <button type="submit">Entrar</button>
+
+                    <!-- Botón de Google Corregido -->
+                    <a href="{{ url_for('login_google') }}" class="btn__google">
+                        <img src="{{ url_for('static', filename='img/google-logo.png') }}" alt="Google">
+                             <span>Entrar con Google</span>
+                    </a>
+
+                </form>
+
+                <!-- FORMULARIO DE REGISTRO -->
+                <form action="/registrar_usuario" method="POST" class="formulario__register">
+                    <h2>Registrarse</h2>
+                    <input type="text" placeholder="Nombre Completo" name="nombre_completo" required>
+                    <input type="text" placeholder="Correo Electronico" name="correo" required>
+                    <input type="text" placeholder="Usuario" name="usuario" required>
+                    <input type="password" placeholder="Contraseña" name="contraseña" required>
+                    <button type="submit">Registrarse</button>
+                    
+                    <!-- Botón de Google Corregido -->
+                    <a href="{{ url_for('login_google') }}" class="btn__google">
+                        <img src="{{ url_for('static', filename='img/google-logo.png') }}" alt="Google">
+                             <span>Entrar con Google</span>
+                    </a>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts de funcionalidad -->
+    <script src="{{ url_for('static', filename='JS/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='JS/asistente.js') }}"></script>
+</body>
+</html>
+

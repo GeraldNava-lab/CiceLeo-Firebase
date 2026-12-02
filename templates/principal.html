@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}CiceLeo - Aprende a leer con IA{% endblock %}
+
+{% block content %}
+
+<section id="inicio">
+    <h1>Bienvenido a CiceLeo</h1>
+    <p><strong>¡Hola! Bienvenid@ a CiceLeo.</strong></p>
+    <h2>¿Qué es CiceLeo?</h2>
+    <p>
+        <strong>CiceLeo – Aprende a leer paso a paso</strong> es un proyecto educativo desarrollado como una aplicación móvil cuyo propósito principal es combatir el analfabetismo en personas de diferentes edades. 
+    </p>
+    <p>
+        La app utiliza herramientas innovadoras como <strong>inteligencia artificial</strong>, voz guiada y personajes personalizados que se adaptan a la edad del usuario.
+    </p>
+    <p>
+        Desde el primer ingreso, el sistema solicita un registro básico y realiza una <strong>evaluación diagnóstica inicial</strong>.
+    </p>
+    <p>
+        El proceso de enseñanza se apoya en actividades interactivas con <strong>gamificación</strong>.
+    </p>
+    <p>
+        El resultado esperado es que los usuarios puedan reconocer letras, leer frases con fluidez y comprender lo que leen. CiceLeo es una herramienta valiosa para la <strong>inclusión educativa</strong>.
+    </p>
+
+    <div class="galeria-inicio">
+        <div class="foto-item">
+            <img src="{{ url_for('static', filename='img/libro.jpeg') }}" alt="Imagen 1">
+            <p>Aprendizaje interactivo</p>
+        </div>
+        <div class="foto-item">
+            <img src="{{ url_for('static', filename='img/sobre.png') }}" alt="Imagen 2">
+            <p>IA aplicada</p>
+        </div>
+        <div class="foto-item">
+            <img src="{{ url_for('static', filename='img/aprende.png') }}" alt="Imagen 3">
+            <p>Gamificación</p>
+        </div>
+        <div class="foto-item">
+            <img src="{{ url_for('static', filename='img/1.jpeg') }}" alt="Imagen 4">
+            <p>Inclusión educativa</p>
+        </div>
+    </div>
+</section>
+
+<section id="problema">
+    <h2>El Problema de la Lectura en México</h2>
+    <p>
+        El analfabetismo continúa siendo un obstáculo que limita el desarrollo social, económico y personal de millones de personas.
+    </p>
+    <p>
+        Esta situación afecta directamente el acceso a la información y la toma de decisiones informadas.
+    </p>
+    <h3>Nuestra Respuesta: CiceLeo</h3>
+    <p>
+        CiceLeo utiliza <strong>inteligencia artificial</strong> para adaptarse a cada usuario.
+    </p>
+    <blockquote>
+        "Saber leer es una habilidad fundamental para una sociedad equitativa."
+    </blockquote>
+</section>
+
+<section id="videos">
+    <h2>Videos Educativos y Musicales</h2>
+
+    <div class="video-grid">
+        <div class="video-item">
+            <h3>Aprende las Vocales</h3>
+            <iframe src="https://www.youtube.com/embed/sDBGBXyJaJg" allowfullscreen></iframe>
+        </div>
+
+        <div class="video-item">
+            <h3>Música para aprender a leer</h3>
+            <iframe src="https://www.youtube.com/embed/b_YV4GVDGSA" allowfullscreen></iframe>
+        </div>
+
+        <div class="video-item">
+            <h3>Lectura paso a paso</h3>
+            <iframe src="https://www.youtube.com/embed/7gbXrkiSpZ8" allowfullscreen></iframe>
+        </div>
+    </div>
+</section>
+
+<section id="aplicacion">
+    <h2>¿Cómo será la aplicación CiceLeo?</h2>
+
+    <article>
+        <h3>1️⃣ Registro inicial personalizado</h3>
+        <ul>
+            <li>Edad e idioma</li>
+            <li>Nivel escolar</li>
+            <li>Preferencias visuales</li>
+        </ul>
+    </article>
+
+    <article>
+        <h3>2️⃣ Evaluación diagnóstica</h3>
+        <p>Incluye voz guiada y ejercicios interactivos.</p>
+    </article>
+
+    <article>
+        <h3>3️⃣ Ruta personalizada</h3>
+        <p>Se adapta al ritmo del usuario.</p>
+    </article>
+
+    <div class="contenedor-imagen-app">
+        <img src="{{ url_for('static', filename='img/captura_app.png') }}" alt="App">
+        <p class="pie-de-foto">Vista previa de la interfaz</p>
+    </div>
+</section>
+
+<section id="juegos">
+    <h2>Juegos y Aprendizaje Interactivo</h2>
+    <ul>
+        <li>Cuentos con pictogramas</li>
+        <li>Scrabble Junior</li>
+        <li>Juegos de rimas</li>
+    </ul>
+
+    <h3>Plataformas</h3>
+    <ul>
+        <li><a href="https://www.cokitos.com/tag/juegos-de-lectura/" target="_blank">Cokitos</a></li>
+        <li><a href="https://www.cristic.com/" target="_blank">Cristic</a></li>
+    </ul>
+</section>
+
+<section id="ayuda">
+    <h2>Ayuda</h2>
+    <ul>
+        <li>Facebook: CiceLeoOficial</li>
+        <li>Instagram: @MiCiceLeo</li>
+        <li>X: @CiceLeo</li>
+    </ul>
+</section>
+
+{% endblock %}

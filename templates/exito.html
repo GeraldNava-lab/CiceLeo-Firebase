@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Canje Exitoso{% endblock %}
+
+{% block content %}
+<div class="contenedor-leccion" style="text-align: center; padding: 50px;">
+    <h1 style="color: #28a745;">¡Pago Realizado con Éxito! 🎉</h1>
+    <p>Gracias por tu compra. Tu canje ha sido procesado correctamente en el sistema.</p>
+    <div style="margin-top: 30px;">
+        <a href="{{ url_for('index') }}" class="tu-clase-de-boton-verde" style="text-decoration: none; padding: 10px 20px;">
+            Volver al inicio
+        </a>
+    </div>
+</div>
+{% endblock %}

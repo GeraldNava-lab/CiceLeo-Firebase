@@ -1,0 +1,760 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: sans-serif;
+}
+
+body.index {
+    background-image: url("../img/3.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh; /* Asegura que cubra toda la pantalla */
+}
+
+/* 3. Fondo para la PAGINA PRINCIPAL (principal.php) */
+body.principal {
+    background: #F2F2F2;
+}
+
+main{
+    width: 100%;
+    padding: 20px;
+    margin: auto;
+    margin-top: 100px;
+}
+
+.contenedor__todo{
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+    position: relative;
+}
+.caja__trasera{
+    width: 100%;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    backdrop-filter: blur(20px) ;
+    background-color:  rgba(67, 113, 155, 0.495);
+}
+
+.caja__trasera div{
+    margin: 100px 40px;
+    color: rgb(0, 0, 0);
+    transition: all 500ms;
+}
+
+.caja__trasera div p,
+.caja__trasera div button{
+    margin-top: 30px;
+}
+
+.caja__trasera div h3{
+    font-weight: 300;
+    font-size: 30px;
+}
+
+.caja__trasera button{
+    padding: 10px 40px;
+    border: 2px solid #fff;
+    background: transparent;
+    font-size: 16px;
+    font-weight: 600 ;
+    cursor: pointer;
+    color:white;
+    outline: none;
+    transition: all 300ms;
+}
+
+.caja__trasera button:hover {
+    background: #fff;
+    color: #005b82;
+}
+
+/*formularios*/
+
+.contenedor__login-register{
+    display: flex;
+    align-items: center;
+    width: 80%;
+    max-width: 380px;
+    position: relative;
+    top: -185px;
+    left: 10px;
+    transition: left 500ms cubic-bezier(0.175, 0.885, 0.320, 1.275);
+}
+
+.contenedor__login-register form{
+    width: 100%;
+    padding: 80px 20px;
+    background: #fff;
+    position: absolute;
+    border-radius: 20px;
+}
+
+.contrnedor__login-register form h2{
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #005b82;
+}
+
+.contenedor__login-register form input{
+    width: 100%; 
+    margin-top: 20px;
+    padding: 10px;
+    border: none;
+    background: #F2F2F2;
+    font-size: 16px;
+    outline: none;
+
+}
+
+.contenedor__login-register form button{
+    padding: 10px 40px;
+    margin-top: 40px;
+    border: none;
+    font-size: 14px;
+    background: #6b6d6d;
+    color: white;
+    cursor: pointer;
+    outline: none;
+
+}
+
+.formulario__login{
+    opacity: 1;
+    display: block;
+}
+
+.formulario__register{
+    display: none;
+}
+
+/* Logo */
+.logo {
+    display: block;
+    margin: 0 auto 20px auto; 
+    width: 120px; 
+    height: auto;
+}
+
+
+/*Trabajando en el responsive Desing*/
+
+@media screen and (max-width: 850px) {
+    main {
+        margin-top: 50px;
+    }
+
+    .caja__trasera {
+        max-width: 350px;
+        height: auto;
+        flex-direction: column;
+        margin: auto;
+    }
+
+    .caja__trasera div {
+        margin: 20px 0;
+        position: relative;
+    }
+
+    .contenedor__login-register {
+        top: 0;
+        left: 0;
+        margin: auto;
+        position: relative;
+    }
+
+    .contenedor__login-register form {
+        position: relative;
+    }
+}
+
+/* Estilos para el botón de Google */
+.btn__google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: #444;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    transition: background 0.3s;
+    width: 100%; /* Ajusta el ancho al formulario */
+}
+
+.btn__google:hover {
+    background-color: #f5f5f5;
+}
+
+.btn__google img {
+    width: 20px;
+    margin-right: 10px;
+}
+
+/* ================= HEADER CON IMAGEN ================= */
+
+header{
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* Parte superior con imagen 3.png */
+.header__superior{
+    width: 100%;
+    height: 120px;
+    background-image: url("../img/3.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding-left: 40px;
+}
+
+/* Logo */
+.logo img{
+    width: 200px;
+}
+
+/* ================= RESET GLOBAL ================= */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: sans-serif;
+}
+
+/* 🔻 REDUCE TODO EL DISEÑO */
+html {
+    font-size: 85%;
+}
+
+/* 🔻 CONTROL GLOBAL DE IMÁGENES */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Esto hará que los productos se vean en filas y no uno sobre otro */
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+/* El "marco" que controla el tamaño de las portadas */
+.contenedor-imagen {
+    width: 100%;
+    height: 200px; /* Altura máxima de la imagen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+}
+
+.contenedor-imagen img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain; /* Mantiene la proporción sin deformar */
+}
+
+/* Estilo para los botones */
+.btn-comprar, .btn-carrito {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-comprar { background-color: #28a745; color: white; }
+.btn-carrito { background-color: #ffc107; color: #333; }
+
+.btn-comprar:hover { background-color: #218838; }
+.btn-carrito:hover { background-color: #e0a800; }
+
+/* ================= BODY ================= */
+body {
+    display: block; /* 🔥 corregido (antes flex rompía todo) */
+    background-color: #F5F7FA;
+    min-height: 100vh;
+}
+
+body.index {
+    background-image: url("../img/3.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+body.principal {
+    background: #F2F2F2;
+}
+
+/* ================= MAIN ================= */
+main{
+    width: 100%;
+    max-width: 800px; /* 🔻 reducido */
+    padding: 20px;
+    margin: auto;
+    margin-top: 200px;
+}
+
+/* ================= HEADER ================= */
+header{
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.header__superior{
+    width: 100%;
+    height: 90px; /* 🔻 reducido */
+    background-image: url("../img/3.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding-left: 40px;
+}
+
+/* MENÚ */
+.container__menu{
+    width: 100%;
+    height: 50px; /* 🔻 reducido */
+    background: #005b82;
+}
+
+.menu{
+    max-width: 1200px;
+    margin: auto;
+    height: 100%;
+}
+
+nav{
+    height: 100%;
+}
+
+nav ul{
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li{
+    list-style: none;
+}
+
+nav ul li a{
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    height: 100%;
+    color: white;
+    text-transform: uppercase;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+nav ul li a:hover{
+    background: #2391c0;
+}
+
+/* ================= CONTENIDO ================= */
+section {
+    margin-bottom: 50px;
+    padding-top: 20px;
+}
+
+p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #333;
+}
+
+h1, h2, h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: #005b82;
+}
+
+ul {
+    margin-bottom: 15px;
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+blockquote {
+    font-style: italic;
+    border-left: 5px solid #005b82;
+    padding-left: 15px;
+    margin: 20px 0;
+    font-size: 1em;
+}
+
+/* --- ARREGLO PARA QUE EL MENÚ FUNCIONE (CLICKEABLE) --- */
+.container__menu {
+    position: relative;
+    z-index: 9999 !important; /* Esto pone los botones al frente de todo */
+}
+
+/* ================= IMAGEN APP ================= */
+.contenedor-imagen-app {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.contenedor-imagen-app img {
+    width: 400px; /* 🔻 reducido */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 3px solid #005b82;
+}
+
+.pie-de-foto {
+    font-size: 13px;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* --- ESTILOS DE PROGRESO --- */
+.contenedor-progreso {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+}
+
+.progreso-header h1 {
+    font-size: 2.5rem;
+    color: #0073ff; /* Azul para que resalte */
+    text-align: center;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+    
+    /* --- SOLUCIÓN AL BLOQUEO --- */
+    margin-top: 130px !important; /* Empuja el texto hacia abajo del menú */
+    padding-top: 0 !important;    /* Evita que el cuadro invisible suba y tape los clics */
+    margin-bottom: 40px;
+    
+    position: relative;
+    z-index: 1; /* Se queda atrás de la barra de navegación */
+}
+
+.contenedor-estrellas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.estrella-logro {
+    font-size: 4rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+}
+
+.estrella-logro:hover {
+    transform: scale(1.2) rotate(15deg);
+}
+
+.btn-accion-grande {
+    display: inline-block;
+    background: #ffcc00; /* Amarillo para resaltar */
+    color: #000;
+    padding: 20px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.3rem;
+    box-shadow: 0 8px 0 #ccaa00;
+    transition: 0.2s;
+}
+
+.btn-accion-grande:active {
+    box-shadow: none;
+    transform: translateY(8px);
+}
+
+.texto-porcentaje {
+    font-size: 1.4rem;
+    margin-top: 15px;
+    color: #555;
+}
+.barra-total {
+    background: #e0e0e0;
+    border-radius: 20px;
+    height: 25px;
+    width: 100%;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.barra-llena {
+    background: #28a745;
+    height: 100%;
+    /* Aquí usamos la variable que viene del HTML */
+    width: var(--ancho-progreso, 0%); 
+    transition: width 0.8s ease-in-out;
+}
+
+/* ================= CONTENEDOR DE LECCIÓN (Ancho y Moderno) ================= */
+.contenedor-leccion {
+    max-width: 850px; /* Un poco más ancho para que respire mejor */
+    margin: 40px auto;
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 0; /* Importante: 0 para que la barra de nav toque las orillas */
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    overflow: hidden;
+    color: #333;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* --- BARRA DE NAVEGACIÓN SUPERIOR --- */
+.navegacion-leccion {
+    background: #2c3e50; /* Azul oscuro elegante */
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.btn-regresar {
+    background: #e74c3c; /* Rojo brillante para que se note el botón de salir */
+    color: white !important;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    position: relative;   /* <--- Permite que el z-index funcione */
+    z-index: 9999;        /* <--- Lo pone al frente de todo */
+}
+
+.btn-regresar:hover {
+    background: #c0392b;
+    transform: translateX(-5px); /* Pequeño efecto de movimiento al salir */
+}
+
+/* --- CUERPO DE LA LECCIÓN (Espaciado interior) --- */
+.contenedor-leccion main {
+    padding: 40px;
+}
+
+.tarjeta-visual img {
+    width: 100%;
+    max-width: 450px; /* Imagen grande para que el usuario la identifique fácil */
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border: 5px solid #f8f9fa;
+    margin-bottom: 20px;
+}
+
+/* --- TÍTULOS Y TEXTOS --- */
+h1 {
+    font-size: 2.8rem;
+    color: #2c3e50;
+    margin: 10px 0;
+}
+
+.indicador-pasos {
+    font-size: 1.1rem;
+    background: rgba(255,255,255,0.15);
+    padding: 6px 18px;
+    border-radius: 25px;
+    font-weight: 300;
+}
+
+.instruccion {
+    font-size: 1.2rem;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* --- BOTONES DE JUEGO GRANDES --- */
+.btn-juego {
+    width: 90%;
+    padding: 20px;
+    font-size: 1.5rem;
+    border-radius: 20px;
+    border: none;
+    background: #f8f9fa;
+    box-shadow: 0 6px 0 #ddd;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-juego:active {
+    box-shadow: none;
+    transform: translateY(6px);
+}
+
+/* --- ESTILO DE LAS LETRAS (TIPO BLOQUES) --- */
+.letras span {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #3498db;
+    background: #fff;
+    border: 3px solid #3498db;
+    padding: 10px 20px;
+    border-radius: 15px;
+    margin: 5px;
+    display: inline-block;
+    box-shadow: 0 5px 0 #2980b9;
+}
+
+/* --- PAREJAS VISUALES --- */
+.parejas-visuales {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.img-pareja {
+    width: 100px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.img-pareja:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(52, 152, 219, 0.7);
+}
+
+/* ================= BOTONES ================= */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.btn-siguiente {
+    margin-top: 1.5rem;
+}
+/* Animación de brillo y movimiento para el botón de Lecciones */
+.boton-lecciones-resaltado {
+    background-color: #ffcc00 !important; /* Un amarillo llamativo */
+    color: black !important;
+    font-weight: bold;
+    border: 3px solid #fff;
+    animation: llamarAtencion 2s infinite;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
+}
+
+@keyframes llamarAtencion {
+    0% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.05); filter: brightness(1.3); }
+    100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* --- BOTÓN QUE LLAMA LA ATENCIÓN --- */
+.boton-llamativo {
+    background-color: #ffcc00 !important; /* Amarillo brillante */
+    color: #000 !important;
+    font-weight: bold !important;
+    border-radius: 8px;
+    padding: 10px 15px !important;
+    display: inline-block;
+    animation: latido 2s infinite ease-in-out;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+}
+
+@keyframes latido {
+    0% { transform: scale(1); box-shadow: 0 0 5px rgba(255, 34, 0, 0.5); }
+    50% { transform: scale(1.1); box-shadow: 0 0 20px rgba(255, 106, 0, 0.9); }
+    100% { transform: scale(1); box-shadow: 0 0 5px rgba(255, 0, 0, 0.5); }
+}
+
+.boton-llamativo:hover {
+    background-color: #ffe066 !important;
+    transform: scale(1.1);
+}
+
+/* --- Diseño Full-Width (Ancho Completo) --- */
+
+.contenedor-leccion {
+    width: 100% !important;   /* Ocupa el 100% del ancho de la pantalla */
+    max-width: 100% !important; /* Eliminamos el límite de 1400px */
+    margin: 0 !important;      /* Quitamos el centrado */
+    padding: 0 40px;           /* Solo un poco de espacio a los bordes */
+    box-sizing: border-box;
+}
+
+.seccion-horizontal {
+    display: flex;
+    flex-direction: row;      /* Esto garantiza que sea horizontal */
+    gap: 40px;
+    align-items: flex-start;  /* Alinea el texto arriba */
+    width: 100%;
+    margin-top: 100px;        /* Ajusta esto según tu menú */
+}
+
+.columna-info {
+    flex: 1;                  /* El texto toma una parte */
+    padding: 20px;
+}
+
+.columna-mapa {
+    flex: 2;                  /* El mapa toma el doble de espacio que el texto */
+    height: 70vh;             /* Altura basada en el tamaño de la pantalla (más grande) */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    border: 1px solid #ccc;
+}
+
+/* Ajuste para que el mapa de Google ocupe todo su contenedor */
+.columna-mapa iframe, 
+.columna-mapa div {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Responsive: Solo se hace vertical en pantallas muy pequeñas (celulares) */
+@media (max-width: 768px) {
+    .seccion-horizontal {
+        flex-direction: column;
+    }
+    .columna-mapa {
+        height: 400px;
+    }
+}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Mi Carrito{% endblock %}
+
+{% block content %}
+<div class="contenedor-leccion">
+    <h1>🛒 Mi Carrito</h1>
+    
+    <div id="contenedor-js-carrito">
+        <!-- Aquí el JS pondrá la imagen del libro y el título -->
+    </div>
+
+    <!-- Ponemos el formulario aquí mismo para que aparezca justo debajo del contenido -->
+    <div style="margin-top: 20px; display: flex; justify-content: center;">
+        <form action="/confirmar-canje" method="POST" style="width: 100%; max-width: 500px;">
+            <button type="submit" class="tu-clase-de-boton-verde" style="width: 100%; cursor: pointer;">
+                Confirmar Canje
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='JS/carrito.js') }}"></script>
+{% endblock %}
+

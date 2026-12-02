@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}CiceLeo{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Enlace al CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/estilos.css') }}">
+</head>
+
+<body class="principal" data-pagina="inicio">
+    <!-- HEADER ÚNICO -->
+    <header>
+        <div class="header__superior">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='img/logotipo.png') }}" alt="CiceLeo">
+            </div>
+        </div>
+
+        <!-- MENÚ DE NAVEGACIÓN -->
+        <div class="container__menu">
+            <div class="menu">
+                <nav>
+                    <ul>
+                        <li><a href="{{ url_for('principal') }}">Inicio</a></li>
+                        <!-- Este es el botón que brilla gracias al CSS que agregamos -->
+                        <li><a href="{{ url_for('lecciones_page') }}" class="boton-llamativo">Lecciones</a></li>
+                        <li><a href="{{ url_for('mostrar_progreso') }}">Progreso</a></li>
+                        <li><a href="{{ url_for('tienda') }}">Tienda</a></li>
+                        <li><a href="{{ url_for('ver_carrito') }}">Carrito</a></li>
+                        <li><a href="{{ url_for('mapa') }}">Mapa</a></li>
+                        <li><a href="{{ url_for('logout') }}" class="btn-cerrar-sesion">Cerrar sesión</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO DINÁMICO (Aquí se cargará la lección) -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer style="text-align:center; padding:20px; color:#666;">
+        <p>© 2026 CiceLeo - Aprende a leer paso a paso</p>
+    </footer>
+
+    <!-- Cargamos el asistente de voz de forma global para que esté listo siempre -->
+    <script src="{{ url_for('static', filename='JS/asistente.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- 1. Espacio para que el menú sea clickeable -->
+<div style="padding-top: 140px; width: 100%; text-align: center;">
+    <h1 style="color: #0073ff; font-size: 2.8rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); margin: 0;">
+        ¡Hola! Este es tu avance
+    </h1>
+</div>
+
+<!-- 2. Contenedor de la tarjeta blanca -->
+<div class="contenedor-progreso">
+    <div class="tarjeta-principal">
+        <div class="barra-total">
+            <!-- Barra animada -->
+            <div class="barra-llena" style="--ancho-progreso: {{ porcentaje|default(0)|int }}%;"></div>
+        </div>
+        <p class="texto-porcentaje">
+            Has completado el <strong>{{ porcentaje|default(0)|int }}%</strong> del camino.
+        </p>
+    </div>
+
+    <!-- 3. Sección de Estrellas -->
+    <section class="seccion-logros">
+        <h3>Tus estrellas ganadas:</h3>
+        <div class="contenedor-estrellas">
+            {% for leccion in lecciones_completadas %}
+                <div class="estrella-logro" onclick="asistenteDice('Ganaste esta estrella por la lección de {{ leccion.nombre }}')">
+                    ⭐
+                    <span class="tooltip-nombre">{{ leccion.nombre }}</span>
+                </div>
+            {% else %}
+                <div class="mensaje-vacio">
+                    <p>¡Todavía no tienes estrellas!</p>
+                    <p>Ve a las lecciones para ganar la primera.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 4. Botón para seguir -->
+    <div class="pie-progreso">
+        <a href="{{ url_for('lecciones_page') }}" class="btn-accion-grande">
+            🚀 Continuar Aprendiendo
+        </a>
+    </div>
+</div>
+
+<script>
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            if (typeof asistenteDice === "function") {
+                asistenteDice("¡Hola! Llevas un avance del {{ porcentaje|default(0)|int }} por ciento. ¡Sigue practicando para ganar más estrellas!");
+            }
+        }, 1000);
+    });
+</script>
+{% endblock %}

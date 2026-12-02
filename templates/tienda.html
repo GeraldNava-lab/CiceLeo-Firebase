@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Tienda{% endblock %}
+
+{% block content %}
+<div class="contenedor-tienda">
+    <h1>Tienda de CiceLeo</h1>
+    <p>Canjea tus puntos por nuevos libros y amigos.</p>
+    
+    <div class="grid-productos">
+        {% for producto in productos %}
+        <div class="tarjeta-producto">
+            <div class="contenedor-imagen">
+                <img src="{{ url_for('static', filename='img/' + producto.imagen) }}" alt="{{ producto.nombre }}">
+            </div>
+            
+            <h3>{{ producto.nombre }}</h3>
+            <span class="etiqueta-tipo">{{ producto.tipo }}</span>
+            <p class="precio">💰 {{ producto.precio }} puntos</p>
+            
+            <!-- Botones con data-nombre para que funcione el JS -->
+            <button class="btn-comprar">Comprar ahora</button>
+            <button class="btn-carrito" data-nombre="{{ producto.nombre }}">Agregar al carrito</button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Importante: Llamamos aquí a tu nuevo archivo JS -->
+<script src="{{ url_for('static', filename='JS/carrito.js') }}"></script>
+{% endblock %}
+
